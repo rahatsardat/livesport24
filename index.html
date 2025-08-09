@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>খেলা লাইভ প্রো - প্রিমিয়াম লাইভ স্ট্রিমিং</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-image: linear-gradient(rgba(10, 2, 41, 0.85), rgba(10, 2, 41, 0.85)), url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=2835&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+            color: #fff;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: auto; 
+            padding: 0 15px; 
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); /* For Safari */
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        header h1 { 
+            text-align: center; 
+            font-size: 32px;
+            text-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+        }
+
+        /* Ad Banners */
+        .ad-banner {
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 728px;
+            min-height: 90px; /* Use min-height to avoid layout shift */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+        }
+        
+        .bottom-ad-container {
+            text-align: center; 
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        /* Main Content and Match Card Styles */
+        #live-matches-page { 
+            padding: 40px 0; 
+        }
+        .section-title {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .match-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px); /* For Safari */
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .match-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+        .live-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #e74c3c;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .live-indicator::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        .match-card h3 { 
+            margin-top: 20px; 
+            margin-bottom: 10px; 
+            font-size: 22px; 
+        }
+        .match-card .watch-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #3498db, #8e44ad);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 15px;
+            border: none;
+        }
+        .match-card .watch-button:hover { 
+            transform: scale(1.05); 
+        }
+
+        /* Match Viewer Page Styles */
+        #match-viewer-page { 
+            display: none; 
+            padding: 20px 0; 
+        }
+        .video-player-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background-color: #000;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .video-player-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .unmute-notice {
+            text-align: center;
+            padding: 15px;
+            background: #e74c3c;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .back-button {
+            display: inline-block;
+            background: #3498db;
+            color: #fff;
+            padding: 12px 25px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 5px;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container"><h1>খেলা লাইভ প্রো</h1></div>
+    </header>
+
+    <div class="ad-banner">
+        <!-- Ad 1: Banner Ad (468x60) -->
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '3ba3f6e587d42511cae6186950702b25',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//remarkillustration.com/3ba3f6e587d42511cae6186950702b25/invoke.js"></script>
+    </div>
+
+    <main id="live-matches-page" class="container">
+        <h2 class="section-title">আজকের লাইভ ম্যাচ</h2>
+        <div class="matches-grid">
+            
+            <div class="match-card">
+                <div class="live-indicator">LIVE</div>
+                <h3>চ্যানেল ১ - ক্রিকেট</h3>
+                <p>সরাসরি সম্প্রচার</p>
+                <!-- Stream link is now encoded in data-stream attribute -->
+                <div class="watch-button" data-stream="aHR0cHM6Ly9jZG4uY3JpY2hkLXN0b3AucnUvZW1iZWQyLnBocD9pZD1ndHY=" onclick="watchMatch(this)">লাইভ দেখুন</div>
+            </div>
+
+            <div class="match-card">
+                 <div class="live-indicator">LIVE</div>
+                <h3>চ্যানেল ২ - স্পোর্টস</h3>
+                <p>সরাসরি সম্প্রচার</p>
+                <!-- Stream link is now encoded in data-stream attribute -->
+                <div class="watch-button" data-stream="aHR0cHM6Ly9jZG4uY3JpY2hkLXN0b3AucnUvZW1iZWQyLnBocD9pZD13aWxsb3c=" onclick="watchMatch(this)">লাইভ দেখুন</div>
+            </div>
+            
+            <div class="match-card">
+                 <div class="live-indicator">LIVE</div>
+                <h3>চ্যানেল ৩ - টিভি</h3>
+                <p>সরাসরি সম্প্রচার</p>
+                 <!-- Stream link is now encoded in data-stream attribute -->
+                <div class="watch-button" data-stream="aHR0cHM6Ly9jZG4uY3JpY2hkLXN0b3AucnUvZW1iZWQyLnBocD9pZD1ndHY=" onclick="watchMatch(this)">লাইভ দেখুন</div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="match-viewer-page" class="container">
+        <div class="back-button" onclick="goBack()">← হোমপেজে ফিরে যান</div>
+        <div class="unmute-notice">সাউন্ড না আসলে ভিডিও প্লেয়ারের উপর ক্লিক করে আনমিউট করুন।</div>
+        <div class="video-player-wrapper" id="video-player"></div>
+    </div>
+
+    <!-- Ad 2: Container Ad -->
+    <div class="container bottom-ad-container">
+        <script async="async" data-cfasync="false" src="//remarkillustration.com/72d09efd32735ddbfde1d09ee965eafe/invoke.js"></script>
+        <div id="container-72d09efd32735ddbfde1d09ee965eafe"></div>
+    </div>
+
+
+    <script>
+        const mainPage = document.getElementById('live-matches-page');
+        const matchPage = document.getElementById('match-viewer-page');
+        const videoPlayer = document.getElementById('video-player');
+
+        /**
+         * Decodes the stream URL and shows the match viewer.
+         * @param {HTMLElement} buttonElement - The button that was clicked.
+         */
+        function watchMatch(buttonElement) {
+            // 1. Get the encoded stream link from the button's data attribute
+            const encodedStream = buttonElement.getAttribute('data-stream');
+            
+            // 2. Decode the Base64 link
+            const decodedStreamUrl = atob(encodedStream);
+
+            // 3. Create the iframe code with the decoded URL and allowfullscreen
+            const embedCode = `<iframe 
+                frameborder='0' 
+                marginheight='0' 
+                marginwidth='0' 
+                height='100%' 
+                src='${decodedStreamUrl}' 
+                name='iframe_a' 
+                scrolling='no' 
+                width='100%'
+                allow='autoplay; encrypted-media'
+                allowfullscreen>
+            </iframe>`;
+
+            // 4. Show the match page and player
+            mainPage.style.display = 'none';
+            matchPage.style.display = 'block';
+            videoPlayer.innerHTML = embedCode;
+            window.scrollTo(0, 0);
+        }
+
+        /**
+         * Hides the match viewer and shows the main page.
+         */
+        function goBack() {
+            matchPage.style.display = 'none';
+            mainPage.style.display = 'block';
+            // Clear the player to stop the stream
+            videoPlayer.innerHTML = '';
+        }
+
+        /**
+         * Ad 3: Timed Social Bar Ad Logic
+         * This function creates and adds the ad script to the page.
+         * The ad network's script will then handle showing the ad.
+         */
+        function showTimedSocialBarAd() {
+            const adScript = document.createElement('script');
+            adScript.type = 'text/javascript';
+            // Add a unique timestamp to ensure the script is re-executed
+            adScript.src = '//remarkillustration.com/90/84/6e/90846e4a77416c8ed48acf942330cbc6.js?v=' + Date.now();
+            
+            // Clean up the script tag from the DOM after it runs
+            adScript.onload = () => {
+                adScript.remove();
+            };
+            
+            document.body.appendChild(adScript);
+            console.log("Timed ad triggered.");
+        }
+
+        // Show the timed ad once immediately after the page loads.
+        showTimedSocialBarAd();
+
+        // Set an interval to show the ad again every 10 minutes (10 * 60 * 1000 milliseconds).
+        setInterval(showTimedSocialBarAd, 600000);
+
+    </script>
+
+</body>
+</html>
